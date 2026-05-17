@@ -1,0 +1,24 @@
+embedding_model: BAAI/bge-m3
+reranker_model: BAAI/bge-reranker-v2-m3
+data:
+  dir: data/sample
+runtime:
+  use_qdrant: false
+  use_neo4j: false
+  qdrant_prefetch_limit: 50
+  rerank_top_k: 10
+  final_top_k: 5
+qdrant:
+  url: http://127.0.0.1:6333
+  collection: fa_objects
+neo4j:
+  url: http://127.0.0.1:7474
+  user: neo4j
+  password: change-me-local
+  database: neo4j
+sources:
+  excel_dir: data/sources/excel
+  latex_path: data/sources/main.tex
+web:
+  host: 127.0.0.1
+  port: 5050

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>泛函分析知识图谱原型</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Functional Analysis Knowledge Graph</p>
+          <h1>泛函分析知识图谱原型</h1>
+          <p class="hero-text">
+            以“距离空间、赋范空间、Hilbert 空间基础”为主线，联通知识点、定理、例题和问题图谱，展示检索与证据链闭环。
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">对象总数</span>
+            <strong class="stat-value">{{ summary.total_objects }}</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">关系总数</span>
+            <strong class="stat-value">{{ summary.total_edges }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <form id="search-form" class="search-panel">
+          <label class="field grow">
+            <span>问题或关键词</span>
+            <input id="query-text" type="text" placeholder="例如：压缩映像原理为什么能保证不动点存在唯一？">
+          </label>
+          <label class="field">
+            <span>章节过滤</span>
+            <select id="chapter-filter">
+              <option value="">全部章节</option>
+              {% for chapter in chapters %}
+              <option value="{{ chapter.id }}">{{ chapter.title }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="field">
+            <span>对象类型</span>
+            <select id="object-type">
+              <option value="">全部类型</option>
+              {% for object_type in object_types %}
+              <option value="{{ object_type }}">{{ object_type }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <button class="search-button" type="submit">开始检索</button>
+        </form>
+
+        <div class="demo-strip">
+          {% for query in demo_queries[:5] %}
+          <button class="demo-chip" data-query="{{ query.query_text }}" data-chapter="{{ query.chapter_filter or '' }}">
+            {{ query.query_text }}
+          </button>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>检索结果</h2>
+            <p id="backend-info" class="subtle"></p>
+          </div>
+          <div id="results" class="results-list"></div>
+        </div>
+
+        <div class="panel detail-panel">
+          <div class="panel-head">
+            <h2>对象详情</h2>
+            <p class="subtle">点击左侧结果卡片查看章节归属、前置知识和关联对象。</p>
+          </div>
+          <div id="detail" class="detail-card empty-state">等待一次检索结果。</div>
+        </div>
+      </section>
+
+      <section class="visual-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>邻域关系图</h2>
+            <p class="subtle">展示命中对象的 1 跳邻域，以及问题/定理触发的附加依赖关系。</p>
+          </div>
+          <svg id="graph-canvas" viewBox="0 0 640 420" class="graph-canvas"></svg>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>证据链</h2>
+            <p class="subtle">按“命中对象 → 关系 → 相关对象”的方式解释为什么命中。</p>
+          </div>
+          <ul id="evidence-paths" class="evidence-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      window.__FA_KG_BOOTSTRAP__ = {{ {"demoQueries": demo_queries}|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
+

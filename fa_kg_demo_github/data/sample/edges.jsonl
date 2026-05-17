@@ -1,0 +1,13 @@
+{"source_id":"KP01_002","target_id":"KP01_001","relation_type":"DEPENDS_ON","relation_detail":"prerequisite","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"KP01_003","target_id":"KP01_002","relation_type":"DEPENDS_ON","relation_detail":"prerequisite","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"TH01_001","target_id":"KP01_003","relation_type":"USES","relation_detail":"theorem_context","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"EX01_001","target_id":"KP01_003","relation_type":"USES","relation_detail":"example_context","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"Q01_001","target_id":"KP01_002","relation_type":"TESTS","relation_detail":"demo","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"Q01_001","target_id":"KP01_003","relation_type":"TESTS","relation_detail":"demo","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"KP01_001","target_id":"CH01","relation_type":"BELONGS_TO","relation_detail":"chapter","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"KP01_002","target_id":"CH01","relation_type":"BELONGS_TO","relation_detail":"chapter","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"KP01_003","target_id":"CH01","relation_type":"BELONGS_TO","relation_detail":"chapter","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"KP02_001","target_id":"CH02","relation_type":"BELONGS_TO","relation_detail":"chapter","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"TH01_001","target_id":"CH01","relation_type":"BELONGS_TO","relation_detail":"chapter","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"EX01_001","target_id":"CH01","relation_type":"BELONGS_TO","relation_detail":"chapter","source_ref":"sample","metadata":{"sample":true}}
+{"source_id":"Q01_001","target_id":"CH01","relation_type":"BELONGS_TO","relation_detail":"chapter","source_ref":"sample","metadata":{"sample":true}}

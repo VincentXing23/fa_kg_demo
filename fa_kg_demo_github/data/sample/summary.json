@@ -1,0 +1,22 @@
+{
+  "object_counts": {
+    "Chapter": 2,
+    "KnowledgePoint": 4,
+    "Theorem": 1,
+    "Example": 1,
+    "Question": 1
+  },
+  "edge_counts": {
+    "DEPENDS_ON": 2,
+    "USES": 2,
+    "TESTS": 2,
+    "BELONGS_TO": 7
+  },
+  "total_objects": 9,
+  "total_edges": 13,
+  "chapters": [
+    "距离空间与拓扑空间",
+    "赋范线性空间"
+  ],
+  "sample": true
+}

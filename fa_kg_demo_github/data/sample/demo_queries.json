@@ -1,0 +1,20 @@
+[
+  {
+    "query_text": "压缩映像原理为什么需要完备性？",
+    "expected_titles": ["距离空间的完备性", "压缩映像原理"],
+    "expected_object_ids": ["KP01_002", "KP01_003"],
+    "chapter_filter": "CH01"
+  },
+  {
+    "query_text": "什么是距离空间？",
+    "expected_titles": ["距离空间的基本概念"],
+    "expected_object_ids": ["KP01_001"],
+    "chapter_filter": "CH01"
+  },
+  {
+    "query_text": "范数如何让线性空间讨论收敛？",
+    "expected_titles": ["赋范空间的基本概念"],
+    "expected_object_ids": ["KP02_001"],
+    "chapter_filter": "CH02"
+  }
+]

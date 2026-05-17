@@ -1,0 +1,4 @@
+object_id,object_type,title,chapter_name,aliases,keywords,prerequisites,content_normalized,status,source_ref
+KP01_001,KnowledgePoint,距离空间的基本概念,距离空间与拓扑空间,距离空间 | 度量空间,距离空间 | 度量 | 三角不等式,,名称：距离空间的基本概念 | 类型：KnowledgePoint | 核心表述：距离空间由集合和距离函数组成。,sample,sample
+KP01_002,KnowledgePoint,距离空间的完备性,距离空间与拓扑空间,完备距离空间 | Cauchy列,完备性 | Cauchy列 | 收敛,距离空间的基本概念,名称：距离空间的完备性 | 类型：KnowledgePoint | 核心表述：每个 Cauchy 列都在空间内收敛。,sample,sample
+KP01_003,KnowledgePoint,压缩映像原理,距离空间与拓扑空间,压缩映射原理 | Banach不动点定理,压缩映像 | 不动点 | 完备性,距离空间的完备性,名称：压缩映像原理 | 类型：KnowledgePoint | 核心表述：完备距离空间中的压缩映射存在唯一不动点。,sample,sample
